@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        function validate(){
+            let age = document.getElementById("age").value;
+            let weight = document.getElementById("weight").value;
+
+            if(age<=17){
+                alert("Age cant be smaller than 17");
+                return false;
+            }
+            if(weight<45 || weight>75){
+                alert("Weight should be 45-75");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h3>User Information Form</h3>
+
+    <form>
+
+        Last Name:
+        <input type="text" name="lname" required="required" />
+        <br /><br />
+
+        First Name:
+        <input type="text" name="fname" required="required" />
+        <br /><br />
+
+        Middle Initial:
+        <input type="text" name="minit" maxlength="1" />
+        <br /><br />
+
+        Age:
+        <input type="number" id="age" onblur="validateAge();" />
+        <br /><br />
+
+        Weight:
+        <input type="number" id="weight" onblur="validateWeight();" />
+        <br /><br />
+
+        <button onclick="validate()">submit</button>
+
+    </form>
+
+</body>
+
+</html>

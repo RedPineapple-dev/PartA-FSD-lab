@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>month number</title>
+</head>
+
+<body>
+    <input id="monthinput" type="text" placeholder="Enter month number">
+    <button onclick="showmonth()">Click</button>
+    <p id="monthName"></p>
+
+    <script>
+        function calMonth(){
+            const months = [
+                "January", "February", "March", "April",
+                "May", "June", "July", "August",
+                "September", "October", "November", "December"
+            ];
+
+            return function(num) { //or return num => {..}
+                const n = Math.floor(num);
+                return (n>=1 && n<=12)? months[n-1] : "Bad Number";
+            };
+        };
+        //closure ek func return karta hai isko store karna imp hai ->
+        let getMonth = calMonth();
+
+        const showmonth = () => {
+            let input = parseFloat(document.getElementById("monthinput").value);
+            document.getElementById("monthName").innerText = getMonth(input);
+        }
+    </script>
+</body>
+
+</html>

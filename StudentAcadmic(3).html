@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic dataset</title>
+</head>
+<body>
+    <script>
+        function student(usn,subCode,subName){
+            let see,cie;
+            return {
+                setMarks(c,s){
+                    cie = c;
+                    see = s;
+                },
+                total(){
+                    return cie+see;
+                },
+                display(){
+                    document.write("USN" + usn + "<br>");
+                    document.write("Subject Code" + subCode + "<br>");
+                    document.write("Subject Name: " + subName + "<br>");
+                    document.write("Total Marks: " + this.total());
+                }
+            };
+        }
+        let s = student("1MS23CS093","CS123","FSD-LAB");
+        s.setMarks(45,42);
+        s.display();
+    </script>
+</body>
+</html>
